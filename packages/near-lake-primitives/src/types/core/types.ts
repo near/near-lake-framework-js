@@ -45,6 +45,8 @@ export interface BlockHeaderView {
   totalSupply: string;
   validatorProposals: [];
   validatorReward: string;
+  blockBodyHash?: string;
+  chunkEndorsements?: boolean[][];
 }
 
 export interface Shard {
@@ -53,6 +55,7 @@ export interface Shard {
   receiptExecutionOutcomes: ExecutionOutcomeWithReceipt[];
   stateChanges: StateChangeWithCauseView[];
 }
+
 
 export type ValidatorStakeView = {
   accountId: string;
@@ -85,7 +88,26 @@ export interface ChunkHeader {
   txRoot: string;
   validatorProposals: ValidatorProposal[];
   validatorReward: string;
+  congestionInfo?: CongestionInfoView;
+  bandwidthRequests?: BandwidthRequests;
 }
+
+export interface CongestionInfoView {
+  delayedReceiptsGas: string;
+  bufferedReceiptsGas: string;
+  receiptBytes: string;
+  allowedShard: number;
+}
+
+export interface BandwidthRequests {
+  requests: BandwidthRequestView[];
+}
+
+export interface BandwidthRequestView {
+  toShardId: number;
+  bandwidth: string;
+}
+
 
 type ValidatorProposal = {
   accountId: string;
@@ -99,6 +121,7 @@ interface ChunkView {
   header: ChunkHeader;
   receipts: ReceiptView[];
   transactions: IndexerTransactionWithOutcome[];
+  localReceipts?: ReceiptView[];
 }
 
 export type ActionReceipt = {
