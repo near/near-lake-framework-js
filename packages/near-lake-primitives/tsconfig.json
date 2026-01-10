@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "module": "commonjs",
-    "target": "es2015",
+    "target": "es2019",
     "declaration": true,
     "outDir": "./dist",
     "allowUnreachableCode": false,
@@ -18,5 +18,8 @@
     "strictPropertyInitialization": true,
     "strict": true
   },
-  "include": ["src/**/*", "test/**/*"]
+  "include": [
+    "src/**/*",
+    "test/**/*"
+  ]
 }

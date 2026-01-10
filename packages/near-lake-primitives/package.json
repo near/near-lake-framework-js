@@ -19,6 +19,8 @@
     "test": "jest -c ../../jest.config.js"
   },
   "devDependencies": {
+    "@types/jest": "^29.5.10",
+    "@types/node": "^20.10.1",
     "typedoc": "^0.25.1"
   },
   "license": "(MIT OR Apache-2.0)",
