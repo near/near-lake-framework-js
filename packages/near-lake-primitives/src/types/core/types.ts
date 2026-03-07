@@ -61,7 +61,7 @@ export type ValidatorStakeView = {
   validatorStakeStructVersion: string;
 };
 
-type ChallengeResult = {
+export type ChallengeResult = {
   accountId: string;
   isDoubleSign: boolean;
 };
@@ -87,14 +87,14 @@ export interface ChunkHeader {
   validatorReward: string;
 }
 
-type ValidatorProposal = {
+export type ValidatorProposal = {
   accountId: string;
   publicKey: string;
   stake: string;
   validatorStakeStructVersion: string;
 };
 
-interface ChunkView {
+export interface ChunkView {
   author: string;
   header: ChunkHeader;
   receipts: ReceiptView[];
@@ -119,9 +119,9 @@ export type DataReceipt = {
   };
 };
 
-type ReceiptEnum = ActionReceipt | DataReceipt;
+export type ReceiptEnum = ActionReceipt | DataReceipt;
 
-type DataReceiver = {
+export type DataReceiver = {
   dataId: string;
   receiverId: string;
 };
@@ -158,7 +158,7 @@ export type ExecutionStatus =
   }
   | "Postponed";
 
-type ExecutionProof = {
+export type ExecutionProof = {
   direction: string;
   hash: string;
 };
@@ -186,12 +186,12 @@ export type ExecutionOutcomeWithReceipt = {
   receipt: ReceiptView;
 };
 
-type IndexerTransactionWithOutcome = {
+export type IndexerTransactionWithOutcome = {
   transaction: Transaction;
   outcome: ExecutionOutcomeWithReceipt;
 };
 
-type Transaction = {
+export type Transaction = {
   signerId: string;
   publicKey: string;
   nonce: number;
@@ -201,13 +201,13 @@ type Transaction = {
   hash: string;
 };
 
-type DeployContractAction = {
+export type DeployContractAction = {
   DeployContract: {
     code: string;
   };
 };
 
-type FunctionCallAction = {
+export type FunctionCallAction = {
   FunctionCall: {
     methodName: string;
     args: string;
@@ -216,32 +216,32 @@ type FunctionCallAction = {
   };
 };
 
-type TransferAction = {
+export type TransferAction = {
   Transfer: {
     deposit: string;
   };
 };
 
-type StakeAction = {
+export type StakeAction = {
   Stake: {
     stake: number;
     publicKey: string;
   };
 };
 
-type AddKeyAction = {
+export type AddKeyAction = {
   AddKey: {
     publicKey: string;
     accessKey: AccessKey;
   };
 };
 
-interface AccessKey {
+export interface AccessKey {
   nonce: number;
   permission: string | AccessKeyFunctionCallPermission;
 }
 
-interface AccessKeyFunctionCallPermission {
+export interface AccessKeyFunctionCallPermission {
   FunctionCall: {
     allowance: string;
     receiverId: string;
@@ -249,13 +249,13 @@ interface AccessKeyFunctionCallPermission {
   };
 }
 
-type DeleteKeyAction = {
+export type DeleteKeyAction = {
   DeleteKey: {
     publicKey: string;
   };
 };
 
-type DeleteAccountAction = {
+export type DeleteAccountAction = {
   DeleteAccount: {
     beneficiaryId: string;
   };
@@ -286,7 +286,7 @@ export type NonDelegateAction =
   | DeleteKeyAction
   | DeleteAccountAction;
 
-type ActionView =
+export type ActionView =
   | "CreateAccount"
   | DeployContractAction
   | FunctionCallAction
