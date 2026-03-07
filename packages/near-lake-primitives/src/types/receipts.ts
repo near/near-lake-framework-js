@@ -47,7 +47,7 @@ export class Receipt implements Events {
      * **Note:** not all the logs might be parsed as JSON Events (`Events`).
      */
     readonly logs: string[] = []
-  ) {}
+  ) { }
 
   /**
    * Returns an Array of `Events` for the `Receipt`, if any. This might be empty if the `logs` field is empty or doesn’t contain JSON Events compatible log records.
@@ -133,7 +133,7 @@ export class Action {
      * An array of log messages for this `ActionReceipt`
      */
     readonly logs: string[] = []
-  ) {}
+  ) { }
 
   /**
    * An array of events complying to NEP-0297 standard for this `ActionReceipt`
@@ -171,7 +171,7 @@ export class Action {
 }
 
 export class DeployContract {
-  constructor(readonly code: Uint8Array) {}
+  constructor(readonly code: Uint8Array) { }
 }
 
 export class FunctionCall {
@@ -180,27 +180,27 @@ export class FunctionCall {
     readonly args: string,
     readonly gas: number,
     readonly deposit: string
-  ) {}
+  ) { }
 }
 
 export class Transfer {
-  constructor(readonly deposit: string) {}
+  constructor(readonly deposit: string) { }
 }
 
 export class Stake {
-  constructor(readonly stake: number, readonly publicKey: string) {}
+  constructor(readonly stake: number, readonly publicKey: string) { }
 }
 
 export class AddKey {
-  constructor(readonly publicKey: string, readonly accessKey: AccessKey) {}
+  constructor(readonly publicKey: string, readonly accessKey: AccessKey) { }
 }
 
 export class DeleteKey {
-  constructor(readonly publicKey: string) {}
+  constructor(readonly publicKey: string) { }
 }
 
 export class DeleteAccount {
-  constructor(readonly beneficiaryId: string) {}
+  constructor(readonly beneficiaryId: string) { }
 }
 
 /**
@@ -220,13 +220,13 @@ export class AccessKey {
   constructor(
     readonly nonce: number,
     readonly permission: string | AccessKeyFunctionCallPermission
-  ) {}
+  ) { }
 }
 
-class AccessKeyFunctionCallPermission {
+export class AccessKeyFunctionCallPermission {
   constructor(
     readonly allowance: string,
     readonly receiverId: string,
     readonly methodNames: string[]
-  ) {}
+  ) { }
 }

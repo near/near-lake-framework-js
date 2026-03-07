@@ -10,12 +10,12 @@ export class StateChange {
         /**
          * Returns the `cause` of the `StateChange`.
          */
-        readonly cause: StateChangeCause, 
+        readonly cause: StateChangeCause,
 
         /**
          * Returns the `value` of the `StateChange`.
          */
-        readonly value: StateChangeValue) {}
+        readonly value: StateChangeValue) { }
 
     /**
      * Returns the account id of the `StateChange`.
@@ -33,13 +33,13 @@ export class StateChange {
     }
 }
 
-type TransactionProcessingCause = { txHash: string };
-type ActionReceiptProcessingStartedCause = { receiptHash: string }
-type ActionReceiptGasRewardCause = { receiptHash: string }
-type ReceiptProcessingCause = { receiptHash: string }
-type PostponedReceiptCause = { receiptHash: string }
+export type TransactionProcessingCause = { txHash: string };
+export type ActionReceiptProcessingStartedCause = { receiptHash: string }
+export type ActionReceiptGasRewardCause = { receiptHash: string }
+export type ReceiptProcessingCause = { receiptHash: string }
+export type PostponedReceiptCause = { receiptHash: string }
 
-type StateChangeCause =
+export type StateChangeCause =
     'NotWritableToDisk' |
     'InitialState' |
     TransactionProcessingCause |
@@ -52,39 +52,39 @@ type StateChangeCause =
     'Migration' |
     'Resharding'
 
-class AccountUpdateValue {
-    constructor(readonly accountId: string, readonly account: Account) {}
+export class AccountUpdateValue {
+    constructor(readonly accountId: string, readonly account: Account) { }
 }
-class AccountDeletionValue {
-    constructor(readonly accountId: string) {}
-}
-
-class AccountKeyUpdateValue {
-    constructor(readonly accountId: string, readonly publicKey: string, readonly accessKey: AccessKey) {}
+export class AccountDeletionValue {
+    constructor(readonly accountId: string) { }
 }
 
-class AccessKeyDeletionValue  {
-    constructor(readonly accountId: string, readonly publicKey: string) {}
+export class AccountKeyUpdateValue {
+    constructor(readonly accountId: string, readonly publicKey: string, readonly accessKey: AccessKey) { }
 }
 
-class DataUpdateValue  {
-    constructor(readonly accountId: string, readonly key: Uint8Array, readonly value: Uint8Array) {}
+export class AccessKeyDeletionValue {
+    constructor(readonly accountId: string, readonly publicKey: string) { }
 }
 
-class DataDeletionValue  {
-    constructor(readonly accountId: string, readonly key: Uint8Array) {}
+export class DataUpdateValue {
+    constructor(readonly accountId: string, readonly key: Uint8Array, readonly value: Uint8Array) { }
 }
 
-class ContractCodeUpdateValue  {
-    constructor(readonly accountId: string, readonly code: Uint8Array) {}
+export class DataDeletionValue {
+    constructor(readonly accountId: string, readonly key: Uint8Array) { }
 }
 
-class ContractCodeDeletionValue  {
-    constructor(readonly accountId: string) {}
+export class ContractCodeUpdateValue {
+    constructor(readonly accountId: string, readonly code: Uint8Array) { }
 }
 
-type StateChangeValue = AccountUpdateValue | AccountDeletionValue | AccountKeyUpdateValue | AccessKeyDeletionValue | DataUpdateValue | DataDeletionValue | ContractCodeUpdateValue | ContractCodeDeletionValue
+export class ContractCodeDeletionValue {
+    constructor(readonly accountId: string) { }
+}
 
-class Account {
-    constructor(readonly amount: number, readonly locked: number, readonly codeHash: string, readonly storageUsage: number, readonly storagePaidAt: number) {}
+export type StateChangeValue = AccountUpdateValue | AccountDeletionValue | AccountKeyUpdateValue | AccessKeyDeletionValue | DataUpdateValue | DataDeletionValue | ContractCodeUpdateValue | ContractCodeDeletionValue
+
+export class Account {
+    constructor(readonly amount: number, readonly locked: number, readonly codeHash: string, readonly storageUsage: number, readonly storagePaidAt: number) { }
 }
